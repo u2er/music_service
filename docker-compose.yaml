@@ -1,0 +1,26 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "8012:8012"
+    networks:
+      - music-net
+    volumes:
+      - ./music_data:/app/music
+      - ./db_data:/app/data
+      - ./covers_data:/app/covers
+
+  web:
+    build: ./client
+    ports:
+      - "3000:3000"
+    networks:
+      - music-net
+    depends_on:
+      - api
+    volumes:
+      - ./client/src:/app/src
+
+networks:
+  music-net:
+    driver: bridge
